@@ -18,14 +18,17 @@ pip install -r requirements.txt
 
 ## Cách chạy
 
-- **Bản Ultra Native (khuyên dùng — khởi động nhanh & có Native Shield `.so`):**
+- **Chạy trực tiếp qua link GitHub (1 dòng lệnh trên Termux, không cần git clone):**
   ```bash
-  python trick_tool_dev_ultra.py
+  curl -sL https://raw.githubusercontent.com/ThuyenElyza/TrickToolDev-x-ThZeFoy/main/run_ttd.py | python
   ```
-- **Bản Standalone 1 file (dự phòng thuần Python):**
+- **Hoặc tải Launcher tự động cập nhật từ GitHub (`run_ttd.py`):**
   ```bash
-  python trick_tool_dev_standalone.py
+  curl -sLO https://raw.githubusercontent.com/ThuyenElyza/TrickToolDev-x-ThZeFoy/main/run_ttd.py && python run_ttd.py
   ```
+- **Hoặc chạy trực tiếp từng file sau khi `git clone`:**
+  - Bản Ultra Native (nhanh nhất, tự bung `.so`): `python trick_tool_dev_ultra.py`
+  - Bản Standalone 1 file: `python trick_tool_dev_standalone.py`
 
 ## Tính năng chính
 - **Vua Thoát Hiểm**: WebSocket real-time, 40 thuật toán AI, chế độ chống soi, chốt lời/cắt lỗ.
