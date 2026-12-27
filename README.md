@@ -3,8 +3,8 @@
 Công cụ tổng hợp tối ưu cho **Termux (Android ARM64)** với giao diện **Cyberpunk Neon Dashboard**, màn hình `Loading...`, chế độ **Eco Mode (treo mát máy & nhẹ RAM)** và bộ AI phân tích tốc độ cao.
 
 ## Yêu cầu môi trường
-- **Android Termux** (bản F-Droid)
-- **Python 3.14** (`aarch64` cho bản Ultra Native `.so`)
+- **Tất cả Python 3 (3.7 – 3.14+)** trên **Termux (Android)**, Linux, Windows, macOS
+- Bản **Ultra Native `.so`** tối ưu riêng cho **Termux ARM64 (Python 3.14)**; mọi phiên bản Python và nền tảng khác tự động chạy bản **Standalone** đa nền tảng (tự động cài thư viện thiếu khi khởi chạy)
 
 ## Cài đặt nhanh trên Termux
 
