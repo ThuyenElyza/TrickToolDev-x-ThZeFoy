@@ -1,8 +1,18 @@
-# TrickToolDev x ThZeFoy Team — SSVIP PRO
+# TrickToolDev x ThZeFoy Team — SSVIP PRO (`TTD x TZF TEAM TOOL`)
 
-Công cụ tổng hợp tối ưu cho **Termux (Android ARM64)** với giao diện **Cyberpunk Neon Dashboard**, màn hình `Loading...`, chế độ **Eco Mode (treo mát máy & nhẹ RAM)** và bộ AI phân tích tốc độ cao.
+Công cụ Python đa nền tảng tối ưu cho **Termux (Android)** và PC với giao diện **Cyberpunk Neon Dashboard**, màn hình `Loading...`, chế độ **Eco Mode (treo mát máy & nhẹ RAM)** và bộ AI phân tích tốc độ cao.
 
-## Yêu cầu môi trường
+🌐 **Trang hướng dẫn chi tiết (HTML / GitHub Pages)**: https://thuyenelyza.github.io/TrickToolDev-x-ThZeFoy/
+
+> ⚠️ **Lưu ý quan trọng**: **App Game Tool (APK 13,3 MB)** của ThZeFoy Team và **Tool Python Termux** là **2 bản khác biệt nhau** (App Android cài bấm trực tiếp không cần lệnh; Tool Termux chạy Python CLI nhiều thuật toán AI chuyên sâu & tự đồng bộ từ GitHub).
+
+## Link tải & Cộng đồng chính thức
+- **Tải Termux F-Droid (`com.termux_1022.apk`)**: https://f-droid.org/repo/com.termux_1022.apk
+- **Tải App Game Tool — ThZefOy Team (13,3 MB)**: https://appteka.store/app/120r353729
+- **Nhóm Zalo 1**: https://zalo.me/g/1tye8lhhshlzk7ee2ovy
+- **Nhóm Zalo 2**: https://zalo.me/g/0gwfyh9ajgboeltq3jhn
+
+## Yêu cầu môi trường (Bản Tool Python)
 - **Tất cả Python 3 (3.7 – 3.14+)** trên **Termux (Android)**, Linux, Windows, macOS
 - Bản **Ultra Native `.so`** tối ưu riêng cho **Termux ARM64 (Python 3.14)**; mọi phiên bản Python và nền tảng khác tự động chạy bản **Standalone** đa nền tảng (tự động cài thư viện thiếu khi khởi chạy)
 
@@ -10,7 +20,12 @@ Công cụ tổng hợp tối ưu cho **Termux (Android ARM64)** với giao di�
 
 ```bash
 pkg update && pkg upgrade -y
-pkg install python git -y
+pkg install python git curl -y
+pip install rich requests pytz websocket-client pycryptodome
+```
+
+Hoặc clone toàn bộ repo:
+```bash
 git clone https://github.com/ThuyenElyza/TrickToolDev-x-ThZeFoy.git
 cd TrickToolDev-x-ThZeFoy
 pip install -r requirements.txt
@@ -18,17 +33,17 @@ pip install -r requirements.txt
 
 ## Cách chạy
 
-- **Chạy trực tiếp qua link GitHub (1 dòng lệnh trên Termux, không cần git clone):**
-  ```bash
-  curl -sL https://raw.githubusercontent.com/ThuyenElyza/TrickToolDev-x-ThZeFoy/main/run_ttd.py | python
-  ```
-- **Hoặc tải Launcher tự động cập nhật từ GitHub (`run_ttd.py`):**
+- **Tải & chạy Launcher tự động cập nhật từ GitHub (`run_ttd.py` — khuyên dùng):**
   ```bash
   curl -sLO https://raw.githubusercontent.com/ThuyenElyza/TrickToolDev-x-ThZeFoy/main/run_ttd.py && python run_ttd.py
   ```
+- **Mở lại những lần sau:**
+  ```bash
+  python run_ttd.py
+  ```
 - **Hoặc chạy trực tiếp từng file sau khi `git clone`:**
-  - Bản Ultra Native (nhanh nhất, tự bung `.so`): `python trick_tool_dev_ultra.py`
-  - Bản Standalone 1 file: `python trick_tool_dev_standalone.py`
+  - Bản Ultra Native (Termux ARM64 Python 3.14, tự bung `.so`): `python trick_tool_dev_ultra.py`
+  - Bản Standalone 1 file (mọi Python 3.7 – 3.14+): `python trick_tool_dev_standalone.py`
 
 ## Tính năng chính
 - **Vua Thoát Hiểm**: WebSocket real-time, 40 thuật toán AI, chế độ chống soi, chốt lời/cắt lỗ.

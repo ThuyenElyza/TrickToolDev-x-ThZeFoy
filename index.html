@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b14" />
+  <title>TTD x TZF TEAM TOOL — Giới Thiệu Python, Hướng Dẫn Termux & Tải App</title>
+  <meta name="description" content="Trang chính thức TrickToolDev x ThZeFoy Team (TTD x TZF TEAM TOOL): Giới thiệu Python, hướng dẫn cài đặt Termux chi tiết có sao chép lệnh, link tải Termux F-Droid, App ThZefOy Team (13,3 MB) và nhóm Zalo hỗ trợ." />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-2: #0b1222;
+      --card: rgba(15, 23, 42, 0.84);
+      --card-solid: #0f172a;
+      --border: rgba(56, 189, 248, 0.22);
+      --border-strong: rgba(34, 211, 238, 0.45);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --pink: #e879f9;
+      --green: #34d399;
+      --gold: #facc15;
+      --orange: #fb923c;
+      --red: #f87171;
+      --blue: #60a5fa;
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+      --radius: 16px;
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--sans);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(34, 211, 238, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(232, 121, 249, 0.12), transparent 36%),
+        radial-gradient(circle at 50% 92%, rgba(52, 211, 153, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Top Sticky Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.85);
+      border-bottom: 1px solid rgba(34, 211, 238, 0.18);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.25), rgba(232, 121, 249, 0.25));
+      border: 1px solid var(--border-strong);
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .brand-title {
+      background: linear-gradient(90deg, var(--cyan), var(--pink), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-size: 15px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+      border-color: var(--border);
+      background: rgba(34, 211, 238, 0.08);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 24px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(34, 211, 238, 0.08), transparent 45%, rgba(232, 121, 249, 0.07));
+      pointer-events: none;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .pill.cyan { color: var(--cyan); border-color: rgba(34, 211, 238, 0.35); }
+    .pill.green { color: var(--green); border-color: rgba(52, 211, 153, 0.35); }
+    .pill.pink { color: var(--pink); border-color: rgba(232, 121, 249, 0.35); }
+    .pill.gold { color: var(--gold); border-color: rgba(250, 204, 21, 0.35); }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.2;
+      font-weight: 900;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    .grad-text {
+      background: linear-gradient(90deg, #22d3ee, #e879f9 55%, #facc15);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .cta-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-card {
+        padding: 18px;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      font-family: inherit;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(14, 165, 233, 0.24));
+      border-color: rgba(34, 211, 238, 0.55);
+      color: #ecfeff;
+    }
+
+    .btn-cyan:hover {
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.28);
+    }
+
+    .btn-pink {
+      background: linear-gradient(135deg, rgba(232, 121, 249, 0.2), rgba(168, 85, 247, 0.24));
+      border-color: rgba(232, 121, 249, 0.55);
+      color: #fdf4ff;
+    }
+
+    .btn-pink:hover {
+      box-shadow: 0 0 22px rgba(232, 121, 249, 0.26);
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(16, 185, 129, 0.22));
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #ecfdf5;
+    }
+
+    .btn-green:hover {
+      box-shadow: 0 0 22px rgba(52, 211, 153, 0.24);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.2), rgba(245, 158, 11, 0.2));
+      border-color: rgba(250, 204, 21, 0.55);
+      color: #fefce8;
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: rgba(148, 163, 184, 0.3);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12.5px;
+      border-radius: 9px;
+    }
+
+    /* Terminal Preview */
+    .terminal {
+      background: #04070e;
+      border: 1px solid rgba(34, 211, 238, 0.32);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .term-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .term-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .term-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .term-dots span:nth-child(1) { background: #ef4444; }
+    .term-dots span:nth-child(2) { background: #facc15; }
+    .term-dots span:nth-child(3) { background: #22c55e; }
+
+    .term-body {
+      padding: 16px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      flex: 1;
+      overflow-x: auto;
+    }
+
+    .t-cyan { color: var(--cyan); }
+    .t-pink { color: var(--pink); }
+    .t-green { color: var(--green); }
+    .t-gold { color: var(--gold); }
+    .t-muted { color: #64748b; }
+
+    /* Sections */
+    section {
+      padding: 26px 0;
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .sec-kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-size: clamp(21px, 3vw, 28px);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .sec-desc {
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 720px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin-top: 8px;
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Alert / Distinction Banner */
+    .diff-banner {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.12), rgba(232, 121, 249, 0.1), rgba(34, 211, 238, 0.1));
+      border: 1px solid rgba(250, 204, 21, 0.48);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .diff-banner strong {
+      color: var(--gold);
+      font-size: 16px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .diff-banner p {
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    /* Compare Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--card);
+      margin-top: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(15, 23, 42, 0.95);
+      font-weight: 800;
+      color: var(--cyan);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Code blocks with copy */
+    .cmd-box {
+      background: #040812;
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .cmd-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .cmd-code {
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: #67e8f9;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--sans);
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      background: rgba(34, 211, 238, 0.22);
+    }
+
+    .copy-btn.copied {
+      background: rgba(52, 211, 153, 0.22);
+      border-color: rgba(52, 211, 153, 0.65);
+      color: var(--green);
+    }
+
+    /* Stepper */
+    .steps {
+      display: grid;
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 520px) {
+      .step-card {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+    }
+
+    .step-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-weight: 900;
+      font-size: 16px;
+      color: #04070e;
+      background: linear-gradient(135deg, var(--cyan), var(--green));
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.25);
+    }
+
+    .step-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: #f8fafc;
+    }
+
+    .step-note {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(250, 204, 21, 0.08);
+      border-left: 3px solid var(--gold);
+      color: #fef08a;
+      font-size: 13px;
+    }
+
+    .step-note.info {
+      background: rgba(34, 211, 238, 0.08);
+      border-left-color: var(--cyan);
+      color: #cffafe;
+    }
+
+    /* Link / Resource Cards */
+    .link-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .link-url {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--cyan);
+      background: rgba(4, 8, 18, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 8px 10px;
+      word-break: break-all;
+    }
+
+    .link-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .link-actions .btn,
+    .link-actions .copy-btn {
+      flex: 1;
+      justify-content: center;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* FAQ */
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    details + details {
+      margin-top: 10px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #f8fafc;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    summary::after {
+      content: "+";
+      font-family: var(--mono);
+      font-size: 18px;
+      color: var(--cyan);
+    }
+
+    details[open] summary::after {
+      content: "−";
+      color: var(--pink);
+    }
+
+    details .faq-body {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      padding-top: 10px;
+    }
+
+    code.inline {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: rgba(34, 211, 238, 0.1);
+      color: #a5f3fc;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(34, 211, 238, 0.22);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(56, 189, 248, 0.16);
+      padding: 24px 0 36px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13.5px;
+      text-align: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(90px);
+      background: #062820;
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.7);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 999;
+      pointer-events: none;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">TTD</span>
+        <span class="brand-title">TTD x TZF TEAM TOOL</span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#phan-biet">App vs Termux</a>
+        <a href="#python-intro">Về Python</a>
+        <a href="#termux-guide">Cài Termux</a>
+        <a href="#downloads-zalo">Tải &amp; Zalo</a>
+        <a href="#faq">Xử lý lỗi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div class="pill-row">
+            <span class="pill cyan">⚡ SSVIP PRO</span>
+            <span class="pill green">🐍 Hỗ trợ Python 3.7 → 3.14+</span>
+            <span class="pill pink">📱 Android Termux &amp; APK</span>
+            <span class="pill gold">📺 YT: tricktooldev</span>
+          </div>
+          <h1>
+            <span class="grad-text">TTD x TZF TEAM TOOL</span><br />
+            Python Termux &amp; App Game Tool
+          </h1>
+          <p class="hero-sub">
+            Cổng hướng dẫn chính thức của <strong>TrickToolDev x ThZeFoy Team</strong>: giới thiệu nền tảng Python đa phiên bản, hướng dẫn cài đặt <strong>Termux F-Droid</strong> từ A–Z có nút sao chép từng lệnh, link tải <strong>App Game Tool ThZeFoy Team (13,3 MB)</strong> và <strong>2 nhóm Zalo hỗ trợ</strong>.
+          </p>
+          <div class="cta-grid">
+            <a class="btn btn-cyan" href="#termux-guide">🚀 Xem Hướng Dẫn Termux</a>
+            <a class="btn btn-pink" href="https://appteka.store/app/120r353729" target="_blank" rel="noopener noreferrer">🎮 Tải App ThZeFoy (13,3 MB)</a>
+            <a class="btn btn-green" href="https://f-droid.org/repo/com.termux_1022.apk" target="_blank" rel="noopener noreferrer">📦 Tải Termux APK (v1022)</a>
+            <a class="btn btn-gold" href="#downloads-zalo">💬 Vào Nhóm Zalo &amp; Sao Chép</a>
+          </div>
+        </div>
+
+        <div class="terminal" aria-label="Xem trước giao diện Termux">
+          <div class="term-head">
+            <div class="term-dots"><span></span><span></span><span></span></div>
+            <span>termux ~ TTD x TZF SSVIP PRO</span>
+          </div>
+          <div class="term-body">
+<div><span class="t-green">$</span> curl -sLO https://raw.githubusercontent.com/ThuyenElyza/TrickToolDev-x-ThZeFoy/main/run_ttd.py &amp;&amp; python run_ttd.py</div>
+<div class="t-muted">[TTD x TZF] Dang dong bo phien ban moi...</div>
+<div class="t-green">[TTD x TZF] Da cap nhat ban moi nhat!</div>
+<br />
+<div class="t-cyan">╔══════════════════════════════════════╗</div>
+<div class="t-cyan">║  👑 <span class="t-gold">TrickToolDev x ThZeFoy Team</span>      ║</div>
+<div class="t-cyan">║  ⚡ <span class="t-pink">SSVIP PRO</span> • Python 3.7 → 3.14+   ║</div>
+<div class="t-cyan">╚══════════════════════════════════════╝</div>
+<div><span class="t-green">[1]</span> VUA THOÁT HIỂM <span class="t-muted">• WS real-time + 40 AI</span></div>
+<div><span class="t-cyan">[2]</span> VUA TỐC ĐỘ     <span class="t-muted">• SprintRun + 35 AI</span></div>
+<div><span class="t-pink">[3]</span> LOTTO AUTO/MAN <span class="t-muted">• 10 AI + Backtest cache</span></div>
+<div><span class="t-green">[4]</span> CANH GIFTCODE  <span class="t-muted">• Săn &amp; nhập song song</span></div>
+<div><span class="t-gold">[5]</span> TỔNG HỢP VÍ    <span class="t-muted">• Check tất cả tài khoản</span></div>
+<div><span class="t-cyan">[6]</span> CÀI ĐẶT UI     <span class="t-muted">• Theme, Eco FPS, Rung</span></div>
+<div><span class="t-gold">[i]</span> HƯỚNG DẪN      <span class="t-muted">• Termux &amp; Tối ưu treo máy</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App vs Termux Distinction -->
+    <section id="phan-biet">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Quan trọng cần đọc trước</div>
+          <h2>Phân Biệt: App Game Tool &amp; Tool Python Termux</h2>
+        </div>
+        <p class="sec-desc">
+          Hệ sinh thái <strong>TTD x TZF TEAM TOOL</strong> cung cấp 2 giải pháp khác nhau hoàn toàn về nền tảng và cách sử dụng. Hãy chọn đúng bản phù hợp với bạn.
+        </p>
+      </div>
+
+      <div class="diff-banner">
+        <div>
+          <strong>⚠️ LƯU Ý: APP VÀ TERMUX KHÁC BIỆT NHAU NHÉ — TTD x TZF TEAM TOOL</strong>
+          <p>
+            <strong>App ThZefOy Team (13,3 MB)</strong> là file ứng dụng Android (.apk) cài vào máy bấm dùng ngay. Còn <strong>Tool Termux</strong> là bộ script <strong>Python CLI</strong> chạy qua Terminal/Termux với 40+35+10 thuật toán AI, tự đồng bộ từ GitHub và treo đa tài khoản.
+          </p>
+        </div>
+        <a class="btn btn-gold btn-sm" href="#downloads-zalo">Lấy link tải cả 2 ↓</a>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="border-color: rgba(232, 121, 249, 0.4);">
+          <h3 style="color: var(--pink);">🎮 App Game Tool — ThZefOy Team (13,3 MB)</h3>
+          <p>Phiên bản ứng dụng Android cài trực tiếp trên điện thoại từ kho Appteka.</p>
+          <ul>
+            <li><strong>Định dạng:</strong> File cài đặt Android APK (13,3 MB).</li>
+            <li><strong>Cách dùng:</strong> Tải về cài đặt như app thông thường, mở app và thao tác bằng nút bấm trực quan.</li>
+            <li><strong>Yêu cầu kỹ thuật:</strong> <strong>Không cần</strong> cài Termux, không cần cài Python hay gõ bất kỳ dòng lệnh nào.</li>
+            <li><strong>Điểm mạnh:</strong> Cài đặt cực nhanh, thân thiện cho người mới không quen dùng Terminal.</li>
+          </ul>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;">
+            <a class="btn btn-pink btn-sm" href="https://appteka.store/app/120r353729" target="_blank" rel="noopener noreferrer">Tải App trên Appteka</a>
+            <button class="copy-btn" data-copy="https://appteka.store/app/120r353729">Sao chép link App</button>
+          </div>
+        </div>
+
+        <div class="card" style="border-color: rgba(34, 211, 238, 0.45);">
+          <h3 style="color: var(--cyan);">💻 Tool Python Termux — TTD x TZF SSVIP PRO</h3>
+          <p>Bộ công cụ dòng lệnh (CLI) viết bằng Python, tối ưu hiệu năng cao &amp; treo máy lâu dài.</p>
+          <ul>
+            <li><strong>Nền tảng:</strong> Chạy trên Termux (Android) hoặc Terminal của Windows / Linux / macOS.</li>
+            <li><strong>Hỗ trợ Python:</strong> Mọi phiên bản <strong>Python 3.7 → 3.14+</strong> (Standalone đa nền tảng &amp; Ultra Native <code class="inline">.so</code> cho ARM64 Python 3.14).</li>
+            <li><strong>Tính năng chuyên sâu:</strong> Vua Thoát Hiểm (WebSocket + 40 AI), Vua Tốc Độ (35 AI), Lotto (10 AI + Backtest Cache), Canh Giftcode đa luồng, Tổng hợp ví, Eco Mode dọn RAM tự động, 3 Theme Neon.</li>
+            <li><strong>Cập nhật:</strong> Chạy qua <code class="inline">run_ttd.py</code> để tự động cập nhật bản mới từ GitHub.</li>
+          </ul>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;">
+            <a class="btn btn-cyan btn-sm" href="#termux-guide">Xem hướng dẫn cài Termux</a>
+            <button class="copy-btn" data-copy="curl -sLO https://raw.githubusercontent.com/ThuyenElyza/TrickToolDev-x-ThZeFoy/main/run_ttd.py && python run_ttd.py">Sao chép lệnh chạy nhanh</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tiêu chí</th>
+              <th>App Game Tool (ThZefOy Team)</th>
+              <th>Tool Python Termux (TTD x TZF)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Loại phần mềm</strong></td>
+              <td>Ứng dụng Android APK (13,3 MB)</td>
+              <td>Script Python CLI đa nền tảng</td>
+            </tr>
+            <tr>
+              <td><strong>Môi trường chạy</strong></td>
+              <td>Trực tiếp trên Android (Appteka)</td>
+              <td>Termux (Android F-Droid) hoặc PC (Win/Linux/Mac)</td>
+            </tr>
+            <tr>
+              <td><strong>Yêu cầu Python / Lệnh</strong></td>
+              <td>Không cần Termux hay Python</td>
+              <td>Cần Python 3.7 – 3.14+ (tự cài thư viện thiếu)</td>
+            </tr>
+            <tr>
+              <td><strong>Giao diện &amp; Trải nghiệm</strong></td>
+              <td>App cảm ứng truyền thống</td>
+              <td>Cyberpunk Neon Dashboard (3 Theme), Eco FPS, Wakelock</td>
+            </tr>
+            <tr>
+              <td><strong>Cập nhật phiên bản</strong></td>
+              <td>Cập nhật bản APK mới qua Appteka / Nhóm Zalo</td>
+              <td><code class="inline">run_ttd.py</code> tự động đồng bộ bản mới từ GitHub</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Python Introduction -->
+    <section id="python-intro">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Kiến thức nền tảng</div>
+          <h2>Giới Thiệu Về Python &amp; Kiến Trúc TTD x TZF</h2>
+        </div>
+        <p class="sec-desc">
+          Hiểu nhanh Python là gì và lý do bộ công cụ Termux của <strong>TTD x TZF TEAM TOOL</strong> chạy ổn định trên mọi phiên bản Python.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="color: var(--gold);">🐍 Python là gì?</h3>
+          <p>
+            <strong>Python</strong> là ngôn ngữ lập trình bậc cao đa nền tảng nổi tiếng nhờ tốc độ phát triển nhanh, hệ sinh thái thư viện cực mạnh cho <strong>mạng (HTTP / WebSocket)</strong>, <strong>phân tích dữ liệu &amp; AI</strong>, và có thể chạy mượt ngay trên điện thoại Android thông qua ứng dụng <strong>Termux</strong>.
+          </p>
+        </div>
+        <div class="card">
+          <h3 style="color: var(--green);">⚙️ Hỗ trợ mọi Python 3.7 – 3.14+</h3>
+          <p>
+            Phiên bản mới đã gỡ bỏ hoàn toàn khóa phiên bản cứng (<code class="inline">marshal</code>). File <code class="inline">run_ttd.py</code> tự chọn <strong>Ultra Native <code class="inline">.so</code></strong> nếu bạn dùng Termux ARM64 Python 3.14, hoặc chạy bản <strong>Standalone Universal</strong> trên mọi Python 3.7 → 3.14+ (kể cả Windows/Linux/macOS).
+          </p>
+        </div>
+        <div class="card">
+          <h3 style="color: var(--cyan);">🔐 Bảo mật &amp; Tự cài thư viện</h3>
+          <p>
+            Tool tích hợp tự kiểm tra và cài đặt các gói còn thiếu (<code class="inline">pycryptodome</code>, <code class="inline">rich</code>, <code class="inline">requests</code>, <code class="inline">pytz</code>, <code class="inline">websocket-client</code>) kèm bảo vệ 5 lớp (S-Box, Zlib/BZ2/LZMA, ChaCha20, AES-256-GCM, ObfuXtreme).
+          </p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 16px;">
+        <h3 style="color: var(--pink);">🧩 Các thư viện Python chính sử dụng trong Tool</h3>
+        <div class="table-wrap" style="margin-top: 12px; border-color: rgba(148,163,184,0.18);">
+          <table>
+            <thead>
+              <tr>
+                <th>Gói thư viện (pip)</th>
+                <th>Chức năng trong TTD x TZF</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code class="inline">rich</code></td>
+                <td>Dựng giao diện Cyberpunk Neon Dashboard, bảng thống kê, thanh tiến trình và Live UI mượt mà.</td>
+              </tr>
+              <tr>
+                <td><code class="inline">requests</code></td>
+                <td>Quản lý HTTP Keep-Alive Pool tốc độ cao để quét ví, săn giftcode song song và tạo link key.</td>
+              </tr>
+              <tr>
+                <td><code class="inline">websocket-client</code></td>
+                <td>Kết nối WebSocket thời gian thực cho chế độ Vua Thoát Hiểm (40 AI).</td>
+              </tr>
+              <tr>
+                <td><code class="inline">pytz</code></td>
+                <td>Chuẩn hóa múi giờ Việt Nam (<code class="inline">Asia/Ho_Chi_Minh</code>) cho nhật ký và lịch sử phiên.</td>
+              </tr>
+              <tr>
+                <td><code class="inline">pycryptodome</code></td>
+                <td>Giải mã các tầng bảo mật AES-256-GCM, AES-256-CBC và ChaCha20 khi chạy <code class="inline">run_ttd.py</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Termux Installation Guide -->
+    <section id="termux-guide">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Hướng dẫn chi tiết từ A đến Z</div>
+          <h2>Cài Đặt Termux &amp; Chạy Tool Python TTD x TZF</h2>
+        </div>
+        <p class="sec-desc">
+          Mỗi bước đều có nút <strong>Sao chép</strong> để bạn dán trực tiếp vào Termux (trên điện thoại Android chỉ cần chạm giữ màn hình Termux → chọn <strong>Paste</strong> → <strong>Enter</strong>).
+        </p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="tab-termux">📱 Hướng dẫn Termux (Android)</button>
+        <button class="tab-btn" data-tab="tab-pc">🖥️ Hướng dẫn PC (Windows / Linux / Mac)</button>
+      </div>
+
+      <div id="tab-termux" class="tab-panel active">
+        <div class="card" style="margin-bottom: 16px; border-color: rgba(52, 211, 153, 0.45);">
+          <h3 style="color: var(--green);">⚡ Lệnh Gộp 1 Lần Cho Máy Mới Cài Termux (All-in-One)</h3>
+          <p>Nếu bạn mới cài Termux lần đầu và muốn làm một lần từ cập nhật, cài Python, cài thư viện cho tới tải và chạy luôn tool:</p>
+          <div class="cmd-box">
+            <div class="cmd-top">
+              <span>termux-all-in-one.sh</span>
+              <button class="copy-btn" data-copy="pkg update && pkg upgrade -y && pkg install python curl -y && pip install rich requests pytz websocket-client pycryptodome && curl -sLO https://raw.githubusercontent.com/ThuyenElyza/TrickToolDev-x-ThZeFoy/main/run_ttd.py && python run_ttd.py">Sao chép tất cả</button>
+            </div>
+            <div class="cmd-code">pkg update &amp;&amp; pkg upgrade -y &amp;&amp; pkg install python curl -y &amp;&amp; pip install rich requests pytz websocket-client pycryptodome &amp;&amp; curl -sLO https://raw.githubusercontent.com/ThuyenElyza/TrickToolDev-x-ThZeFoy/main/run_ttd.py &amp;&amp; python run_ttd.py</div>
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="step-card">
+            <div class="step-num">0</div>
+            <div>
+              <div class="step-title">Tải và cài đặt Termux bản F-Droid (com.termux_1022.apk)</div>
+              <p>Tải file APK chính chủ từ F-Droid bên dưới rồi mở cài đặt (bật quyền <em>Cho phép cài đặt ứng dụng không xác định</em> nếu Android hỏi).</p>
+              <div class="cmd-box">
+                <div class="cmd-top">
+                  <span>Link tải Termux APK (v1022 — F-Droid)</span>
+                  <button class="copy-btn" data-copy="https://f-droid.org/repo/com.termux_1022.apk">Sao chép link APK</button>
+                </div>
+                <div class="cmd-code">https://f-droid.org/repo/com.termux_1022.apk</div>
+              </div>
+              <div style="margin-top: 10px;">
+                <a class="btn btn-green btn-sm" href="https://f-droid.org/repo/com.termux_1022.apk" target="_blank" rel="noopener noreferrer">⬇️ Tải Termux APK Ngay</a>
+              </div>
+              <div class="step-note">⚠️ Không tải Termux từ CH Play (Google Play) vì bản đó đã ngừng hỗ trợ, sẽ bị lỗi kho gói khi chạy <code class="inline">pkg update</code>.</div>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div>
+              <div class="step-title">Mở Termux và cập nhật hệ thống gói</div>
+              <p>Mở ứng dụng Termux vừa cài, dán lệnh bên dưới rồi nhấn <strong>Enter</strong>:</p>
+              <div class="cmd-box">
+                <div class="cmd-top">
+                  <span>Bước 1 — Cập nhật kho gói Termux</span>
+                  <button class="copy-btn" data-copy="pkg update && pkg upgrade -y">Sao chép lệnh</button>
+                </div>
+                <div class="cmd-code">pkg update &amp;&amp; pkg upgrade -y</div>
+              </div>
+              <div class="step-note info">💡 Nếu màn hình dừng lại hỏi lựa chọn cấu hình kiểu <code class="inline">[Y/I/N/O/D/Z] [default=N]</code>, chỉ cần nhấn phím <strong>Enter</strong> để tiếp tục.</div>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div>
+              <div class="step-title">Cài đặt Python, Git và Curl</div>
+              <p>Cài đặt Python cùng các công cụ tải mã nguồn từ GitHub:</p>
+              <div class="cmd-box">
+                <div class="cmd-top">
+                  <span>Bước 2 — Cài Python + Git + Curl</span>
+                  <button class="copy-btn" data-copy="pkg install python git curl -y && python --version">Sao chép lệnh</button>
+                </div>
+                <div class="cmd-code">pkg install python git curl -y &amp;&amp; python --version</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <div>
+              <div class="step-title">Cấp quyền bộ nhớ &amp; cài Termux:API (Tùy chọn)</div>
+              <p>Cấp quyền truy cập thư mục điện thoại (nhấn <strong>Allow / Cho phép</strong> khi hộp thoại hiện lên) và cài <code class="inline">termux-api</code> nếu muốn dùng rung &amp; thông báo:</p>
+              <div class="cmd-box">
+                <div class="cmd-top">
+                  <span>Bước 3 — Cấp quyền bộ nhớ</span>
+                  <button class="copy-btn" data-copy="termux-setup-storage">Sao chép lệnh</button>
+                </div>
+                <div class="cmd-code">termux-setup-storage</div>
+              </div>
+              <div class="cmd-box">
+                <div class="cmd-top">
+                  <span>Tùy chọn — Cài Termux:API</span>
+                  <button class="copy-btn" data-copy="pkg install termux-api -y">Sao chép lệnh</button>
+                </div>
+                <div class="cmd-code">pkg install termux-api -y</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <div>
+              <div class="step-title">Cài đặt đầy đủ thư viện Python cho Tool</div>
+              <p>Cài 5 gói thư viện cần thiết (tool mới cũng tự cài khi thiếu, nhưng chạy trước giúp khởi động tức thì):</p>
+              <div class="cmd-box">
+                <div class="cmd-top">
+                  <span>Bước 4 — Cài thư viện pip</span>
+                  <button class="copy-btn" data-copy="pip install rich requests pytz websocket-client pycryptodome">Sao chép lệnh</button>
+                </div>
+                <div class="cmd-code">pip install rich requests pytz websocket-client pycryptodome</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">5</div>
+            <div>
+              <div class="step-title">Tải và chạy Tool bằng Launcher <code class="inline">run_ttd.py</code> (Khuyên dùng)</div>
+              <p>Tải <code class="inline">run_ttd.py</code> từ GitHub và chạy ngay. Launcher tự nhận diện phiên bản Python của bạn để chạy bản tối ưu nhất và luôn tự đồng bộ bản cập nhật mới:</p>
+              <div class="cmd-box">
+                <div class="cmd-top">
+                  <span>Cách A — Tải &amp; Chạy nhanh (1 dòng lệnh)</span>
+                  <button class="copy-btn" data-copy="curl -sLO https://raw.githubusercontent.com/ThuyenElyza/TrickToolDev-x-ThZeFoy/main/run_ttd.py && python run_ttd.py">Sao chép lệnh</button>
+                </div>
+                <div class="cmd-code">curl -sLO https://raw.githubusercontent.com/ThuyenElyza/TrickToolDev-x-ThZeFoy/main/run_ttd.py &amp;&amp; python run_ttd.py</div>
+              </div>
+              <div class="cmd-box">
+                <div class="cmd-top">
+                  <span>Những lần mở lại sau (không cần tải lại)</span>
+                  <button class="copy-btn" data-copy="python run_ttd.py">Sao chép lệnh</button>
+                </div>
+                <div class="cmd-code">python run_ttd.py</div>
+              </div>
+              <div class="cmd-box">
+                <div class="cmd-top">
+                  <span>Cách B — Tải toàn bộ repo bằng Git Clone</span>
+                  <button class="copy-btn" data-copy="git clone https://github.com/ThuyenElyza/TrickToolDev-x-ThZeFoy.git && cd TrickToolDev-x-ThZeFoy && pip install -r requirements.txt && python run_ttd.py">Sao chép lệnh</button>
+                </div>
+                <div class="cmd-code">git clone https://github.com/ThuyenElyza/TrickToolDev-x-ThZeFoy.git &amp;&amp; cd TrickToolDev-x-ThZeFoy &amp;&amp; pip install -r requirements.txt &amp;&amp; python run_ttd.py</div>
+              </div>
+              <div class="step-note info">ℹ️ Khi dùng <code class="inline">git clone</code>, bạn có thể chạy trực tiếp <code class="inline">python trick_tool_dev_standalone.py</code> (mọi Python 3.7+) hoặc <code class="inline">python trick_tool_dev_ultra.py</code> (Termux ARM64 Python 3.14).</div>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">6</div>
+            <div>
+              <div class="step-title">Vượt Key Free (12 giờ) &amp; Treo máy ổn định</div>
+              <p>Khi tool hiển thị menu lấy key:</p>
+              <ul style="padding-left: 18px; margin-top: 6px; color: var(--muted); font-size: 14px; display: grid; gap: 4px;">
+                <li>Nhập <code class="inline">1</code> rồi bấm <strong>Enter</strong> để tạo chuỗi 3 link rút gọn.</li>
+                <li>Sao chép <strong>Link 1/3</strong> mở bằng trình duyệt; vượt xong mỗi trang, web sẽ tự chuyển tiếp sang link kế tiếp.</li>
+                <li>Ở bước cuối sẽ hiện mã <code class="inline">TTD...</code> — sao chép mã đó dán lại vào Termux để mở khóa 12 giờ.</li>
+                <li>Để treo lâu không bị Android tắt app: kéo thanh thông báo Termux bấm <strong>Acquire Wakelock</strong> và đặt Pin cho Termux thành <strong>Không hạn chế</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-pc" class="tab-panel">
+        <div class="card">
+          <h3 style="color: var(--cyan);">🖥️ Chạy trên Windows / Linux / macOS (Python 3.7 → 3.14+)</h3>
+          <p>Nhờ bản cập nhật phổ quát không còn khóa Python 3.14, bạn có thể chạy tool trực tiếp trên máy tính Windows, Linux hoặc macOS:</p>
+          <div class="cmd-box">
+            <div class="cmd-top">
+              <span>Bước 1 — Cài thư viện Python</span>
+              <button class="copy-btn" data-copy="pip install rich requests pytz websocket-client pycryptodome">Sao chép lệnh</button>
+            </div>
+            <div class="cmd-code">pip install rich requests pytz websocket-client pycryptodome</div>
+          </div>
+          <div class="cmd-box">
+            <div class="cmd-top">
+              <span>Bước 2 — Tải &amp; Chạy Launcher (Windows PowerShell / Linux / macOS)</span>
+              <button class="copy-btn" data-copy="curl -sLO https://raw.githubusercontent.com/ThuyenElyza/TrickToolDev-x-ThZeFoy/main/run_ttd.py && python run_ttd.py">Sao chép lệnh</button>
+            </div>
+            <div class="cmd-code">curl -sLO https://raw.githubusercontent.com/ThuyenElyza/TrickToolDev-x-ThZeFoy/main/run_ttd.py &amp;&amp; python run_ttd.py</div>
+          </div>
+          <div class="cmd-box">
+            <div class="cmd-top">
+              <span>Hoặc Git Clone &amp; chạy bản Standalone</span>
+              <button class="copy-btn" data-copy="git clone https://github.com/ThuyenElyza/TrickToolDev-x-ThZeFoy.git && cd TrickToolDev-x-ThZeFoy && python trick_tool_dev_standalone.py">Sao chép lệnh</button>
+            </div>
+            <div class="cmd-code">git clone https://github.com/ThuyenElyza/TrickToolDev-x-ThZeFoy.git &amp;&amp; cd TrickToolDev-x-ThZeFoy &amp;&amp; python trick_tool_dev_standalone.py</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads & Zalo Community -->
+    <section id="downloads-zalo">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Link chính thức &amp; Sao chép 1 chạm</div>
+          <h2>Tải Termux, App ThZeFoy Team &amp; Cộng Đồng Zalo</h2>
+        </div>
+        <p class="sec-desc">
+          Toàn bộ liên kết chính thức đều có nút <strong>Mở trực tiếp</strong> và nút <strong>Sao chép link</strong> tiện lợi.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="link-card" style="border-color: rgba(34, 211, 238, 0.45);">
+          <div>
+            <h3>💬 Nhóm Zalo Hỗ Trợ 1</h3>
+            <p style="color: var(--muted); font-size: 14px; margin-top: 4px;">Cộng đồng trao đổi, hỏi đáp cài đặt Termux, cập nhật thông báo tool mới.</p>
+          </div>
+          <div class="link-url">https://zalo.me/g/1tye8lhhshlzk7ee2ovy</div>
+          <div class="link-actions">
+            <a class="btn btn-cyan" href="https://zalo.me/g/1tye8lhhshlzk7ee2ovy" target="_blank" rel="noopener noreferrer">Mở Nhóm Zalo 1</a>
+            <button class="copy-btn" data-copy="https://zalo.me/g/1tye8lhhshlzk7ee2ovy">Sao chép Zalo 1</button>
+          </div>
+        </div>
+
+        <div class="link-card" style="border-color: rgba(52, 211, 153, 0.45);">
+          <div>
+            <h3>💬 Nhóm Zalo Hỗ Trợ 2</h3>
+            <p style="color: var(--muted); font-size: 14px; margin-top: 4px;">Nhóm dự phòng &amp; giao lưu cộng đồng TrickToolDev x ThZeFoy Team.</p>
+          </div>
+          <div class="link-url">https://zalo.me/g/0gwfyh9ajgboeltq3jhn</div>
+          <div class="link-actions">
+            <a class="btn btn-green" href="https://zalo.me/g/0gwfyh9ajgboeltq3jhn" target="_blank" rel="noopener noreferrer">Mở Nhóm Zalo 2</a>
+            <button class="copy-btn" data-copy="https://zalo.me/g/0gwfyh9ajgboeltq3jhn">Sao chép Zalo 2</button>
+          </div>
+        </div>
+
+        <div class="link-card" style="border-color: rgba(250, 204, 21, 0.45);">
+          <div>
+            <h3>📦 Tải Termux F-Droid (com.termux_1022.apk)</h3>
+            <p style="color: var(--muted); font-size: 14px; margin-top: 4px;">Bản chuẩn F-Droid hỗ trợ đầy đủ <code class="inline">pkg update</code> và Python mới nhất.</p>
+          </div>
+          <div class="link-url">https://f-droid.org/repo/com.termux_1022.apk</div>
+          <div class="link-actions">
+            <a class="btn btn-gold" href="https://f-droid.org/repo/com.termux_1022.apk" target="_blank" rel="noopener noreferrer">Tải Termux APK</a>
+            <button class="copy-btn" data-copy="https://f-droid.org/repo/com.termux_1022.apk">Sao chép link Termux</button>
+          </div>
+        </div>
+
+        <div class="link-card" style="border-color: rgba(232, 121, 249, 0.48);">
+          <div>
+            <h3>🎮 App Game Tool: ThZefOy Team (13,3 MB)</h3>
+            <p style="color: var(--muted); font-size: 14px; margin-top: 4px;">Ứng dụng Android riêng của ThZeFoy Team (khác với bản chạy trên Termux).</p>
+          </div>
+          <div class="link-url">https://appteka.store/app/120r353729</div>
+          <div class="link-actions">
+            <a class="btn btn-pink" href="https://appteka.store/app/120r353729" target="_blank" rel="noopener noreferrer">Tải App trên Appteka</a>
+            <button class="copy-btn" data-copy="https://appteka.store/app/120r353729">Sao chép link App</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 16px;">
+        <h3 style="color: var(--cyan);">🔗 Kho Mã Nguồn GitHub Chính Thức</h3>
+        <p>Theo dõi các bản phát hành mới nhất, <code class="inline">run_ttd.py</code>, <code class="inline">trick_tool_dev_standalone.py</code> và <code class="inline">trick_tool_dev_ultra.py</code> tại:</p>
+        <div class="cmd-box">
+          <div class="cmd-top">
+            <span>GitHub Repository — TTD x TZF TEAM TOOL</span>
+            <div style="display:flex; gap:8px;">
+              <a class="btn btn-ghost btn-sm" href="https://github.com/ThuyenElyza/TrickToolDev-x-ThZeFoy" target="_blank" rel="noopener noreferrer">Mở GitHub</a>
+              <button class="copy-btn" data-copy="https://github.com/ThuyenElyza/TrickToolDev-x-ThZeFoy">Sao chép URL</button>
+            </div>
+          </div>
+          <div class="cmd-code">https://github.com/ThuyenElyza/TrickToolDev-x-ThZeFoy</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ / Troubleshooting -->
+    <section id="faq">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Khắc phục nhanh</div>
+          <h2>Xử Lý Lỗi Thường Gặp Trên Termux</h2>
+        </div>
+      </div>
+
+      <details>
+        <summary>1. Bị lỗi "Unable to locate package" hoặc "Repository is under maintenance" khi pkg update?</summary>
+        <div class="faq-body">
+          Nguyên nhân phổ biến nhất là cài nhầm Termux trên CH Play. Hãy gỡ bản cũ, tải lại đúng file <code class="inline">com.termux_1022.apk</code> từ F-Droid ở mục trên. Nếu vẫn gặp lỗi server gương (mirror), chạy lệnh đổi mirror:
+          <div class="cmd-box">
+            <div class="cmd-top">
+              <span>Đổi mirror Termux</span>
+              <button class="copy-btn" data-copy="termux-change-repo">Sao chép lệnh</button>
+            </div>
+            <div class="cmd-code">termux-change-repo</div>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>2. Lỗi "externally-managed-environment" khi chạy pip install trên Linux / Debian / Python mới?</summary>
+        <div class="faq-body">
+          Thêm cờ <code class="inline">--break-system-packages</code> vào câu lệnh pip:
+          <div class="cmd-box">
+            <div class="cmd-top">
+              <span>Cài pip vượt PEP 668</span>
+              <button class="copy-btn" data-copy="pip install --break-system-packages rich requests pytz websocket-client pycryptodome">Sao chép lệnh</button>
+            </div>
+            <div class="cmd-code">pip install --break-system-packages rich requests pytz websocket-client pycryptodome</div>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>3. Không kết nối được Link4M hoặc kiểm tra IP thất bại?</summary>
+        <div class="faq-body">
+          Hãy thử tắt VPN, tắt Private DNS (DNS riêng tư trong Cài đặt mạng Android), hoặc chuyển đổi giữa Wi-Fi và 4G rồi chạy lại <code class="inline">python run_ttd.py</code>.
+        </div>
+      </details>
+
+      <details>
+        <summary>4. Dữ liệu tài khoản, cấu hình và log lỗi lưu ở đâu?</summary>
+        <div class="faq-body">
+          Tất cả file cấu hình tài khoản, cài đặt giao diện và file log (<code class="inline">app.log</code>) được lưu tự động trong thư mục <code class="inline">$HOME/.trick_tool_dev</code>. Để xem nhanh log:
+          <div class="cmd-box">
+            <div class="cmd-top">
+              <span>Xem 30 dòng log cuối</span>
+              <button class="copy-btn" data-copy="tail -n 30 ~/.trick_tool_dev/app.log">Sao chép lệnh</button>
+            </div>
+            <div class="cmd-code">tail -n 30 ~/.trick_tool_dev/app.log</div>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>5. Dùng trên Python 3.8 / 3.9 / 3.10 / 3.11 / 3.12 / 3.13 / 3.14 có cần tải file khác không?</summary>
+        <div class="faq-body">
+          Không cần. Chỉ cần chạy <code class="inline">python run_ttd.py</code> (hoặc <code class="inline">python trick_tool_dev_standalone.py</code>), tool hỗ trợ toàn bộ <strong>Python 3.7 → 3.14+</strong> và tự động dùng nhân Ultra Native <code class="inline">.so</code> nếu phát hiện Android ARM64 + Python 3.14.
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        <strong style="color: var(--cyan);">TTD x TZF TEAM TOOL</strong> — TrickToolDev x ThZeFoy Team (SSVIP PRO) • YT: <strong style="color: var(--gold);">tricktooldev</strong>
+      </p>
+      <p style="margin-top: 6px;">
+        App Game Tool (13,3 MB APK) và Tool Python Termux là 2 nền tảng khác biệt thuộc cùng hệ sinh thái.
+      </p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">✓ Đã sao chép!</div>
+
+  <script>
+    (function () {
+      var toast = document.getElementById("toast");
+      var toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg || "✓ Đã sao chép!";
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2000);
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        var ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function copyText(text, btn) {
+        function onSuccess() {
+          var prev = btn.textContent;
+          btn.textContent = "✓ Đã sao chép";
+          btn.classList.add("copied");
+          showToast("✓ Đã sao chép vào bộ nhớ tạm!");
+          setTimeout(function () {
+            btn.textContent = prev;
+            btn.classList.remove("copied");
+          }, 1800);
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(onSuccess).catch(function () {
+            if (fallbackCopy(text)) {
+              onSuccess();
+            } else {
+              showToast("Không tự sao chép được, hãy giữ để copy thủ công.");
+            }
+          });
+        } else if (fallbackCopy(text)) {
+          onSuccess();
+        } else {
+          showToast("Không tự sao chép được, hãy giữ để copy thủ công.");
+        }
+      }
+
+      document.querySelectorAll(".copy-btn[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          copyText(btn.getAttribute("data-copy"), btn);
+        });
+      });
+
+      document.querySelectorAll(".tab-btn[data-tab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var targetId = btn.getAttribute("data-tab");
+          document.querySelectorAll(".tab-btn").forEach(function (b) {
+            b.classList.remove("active");
+          });
+          document.querySelectorAll(".tab-panel").forEach(function (p) {
+            p.classList.remove("active");
+          });
+          btn.classList.add("active");
+          var panel = document.getElementById(targetId);
+          if (panel) panel.classList.add("active");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
