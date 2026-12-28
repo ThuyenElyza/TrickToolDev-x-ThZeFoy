@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070b14" />
   <title>TTD x TZF TEAM TOOL — Giới Thiệu Python, Hướng Dẫn Termux & Tải App</title>
-  <meta name="description" content="Trang chính thức TrickToolDev x ThZeFoy Team (TTD x TZF TEAM TOOL): Giới thiệu Python, hướng dẫn cài đặt Termux chi tiết có sao chép lệnh, link tải Termux F-Droid, App ThZefOy Team (13,3 MB) và nhóm Zalo hỗ trợ." />
+  <meta name="description" content="Trang chính thức TrickToolDev x ThZeFoy Team (TTD x TZF TEAM TOOL): Show &amp; Check Giftcode XWorld mẫu 617 Beta (/code/ABC), hướng dẫn cài Termux, link tải App ThZefOy Team và nhóm Zalo hỗ trợ." />
+  <link rel="stylesheet" href="code-viewer.css" />
   <style>
     :root {
       --bg: #070b14;
@@ -806,6 +807,7 @@
         <span class="brand-title">TTD x TZF TEAM TOOL</span>
       </a>
       <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#giftcode-show">🧧 Check Code</a>
         <a href="#phan-biet">App vs Termux</a>
         <a href="#python-intro">Về Python</a>
         <a href="#termux-guide">Cài Termux</a>
@@ -834,10 +836,10 @@
             Cổng hướng dẫn chính thức của <strong>TrickToolDev x ThZeFoy Team</strong>: giới thiệu nền tảng Python đa phiên bản, hướng dẫn cài đặt <strong>Termux F-Droid</strong> từ A–Z có nút sao chép từng lệnh, link tải <strong>App Game Tool ThZeFoy Team (13,3 MB)</strong> và <strong>2 nhóm Zalo hỗ trợ</strong>.
           </p>
           <div class="cta-grid">
-            <a class="btn btn-cyan" href="#termux-guide">🚀 Xem Hướng Dẫn Termux</a>
+            <a class="btn btn-cyan" href="#giftcode-show">🧧 Show &amp; Check Code (617 Beta)</a>
             <a class="btn btn-pink" href="https://appteka.store/app/120r353729" target="_blank" rel="noopener noreferrer">🎮 Tải App ThZeFoy (13,3 MB)</a>
-            <a class="btn btn-green" href="https://f-droid.org/repo/com.termux_1022.apk" target="_blank" rel="noopener noreferrer">📦 Tải Termux APK (v1022)</a>
-            <a class="btn btn-gold" href="#downloads-zalo">💬 Vào Nhóm Zalo &amp; Sao Chép</a>
+            <a class="btn btn-green" href="#termux-guide">🚀 Hướng Dẫn Cài Termux</a>
+            <a class="btn btn-gold" href="#downloads-zalo">💬 Vào Nhóm Zalo &amp; Tải APK</a>
           </div>
         </div>
 
@@ -865,6 +867,20 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- Show & Check Giftcode XWorld (Mẫu 617 Beta • /code/ABC) -->
+    <section id="giftcode-show">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">GitHub Share Code • Mẫu 617 Beta</div>
+          <h2>🧧 Show &amp; Check Mã Giftcode XWorld (/code/ABC)</h2>
+        </div>
+        <p class="sec-desc">
+          Mở trực tiếp đường dẫn <code class="inline">.../code/MÃ_CODE</code> (ví dụ <a style="color: var(--cyan); text-decoration: underline;" href="./code/rehireview1234">/code/rehireview1234</a>) để xem thẻ bao lì xì <strong>mẫu 617 Beta</strong>, kiểm tra trực tiếp trên server XWorld và chia sẻ bằng link GitHub.
+        </p>
+      </div>
+      <div id="xw617HomeMount"></div>
     </section>
 
     <!-- App vs Termux Distinction -->
@@ -1463,6 +1479,19 @@
           if (panel) panel.classList.add("active");
         });
       });
+    })();
+  </script>
+  <script src="code-viewer.js"></script>
+  <script>
+    (function () {
+      if (window.XW617CodeViewer) {
+        var mountEl = document.getElementById("xw617HomeMount");
+        window.XW617CodeViewer.mount(mountEl, { standalone: false });
+        if (window.XW617CodeViewer.extractCode()) {
+          var sec = document.getElementById("giftcode-show");
+          if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth" });
+        }
+      }
     })();
   </script>
 </body>

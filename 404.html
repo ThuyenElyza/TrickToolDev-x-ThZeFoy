@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0b0f" />
+  <title>Show &amp; Check Giftcode XWorld • Mẫu 617 Beta — TTD x TZF</title>
+  <meta name="description" content="Kiểm tra &amp; chia sẻ mã Giftcode XWorld mẫu 617 Beta trực tiếp qua link GitHub /code/ABC." />
+  <link rel="stylesheet" href="/TrickToolDev-x-ThZeFoy/code-viewer.css" />
+  <style>
+    :root {
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      background:
+        radial-gradient(circle at 18% 8%, rgba(255, 90, 54, 0.16), transparent 40%),
+        radial-gradient(circle at 86% 12%, rgba(28, 232, 216, 0.12), transparent 40%),
+        #0a0b0f;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 16px 12px 36px;
+    }
+    .notfound-box {
+      max-width: 460px;
+      margin: 48px auto;
+      background: #14161f;
+      border: 1px solid #2b3044;
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      display: none;
+    }
+    .notfound-box h1 { font-size: 22px; margin-bottom: 8px; color: #fff; }
+    .notfound-box p { font-size: 14px; color: #94a3b8; margin-bottom: 16px; }
+    .notfound-box a {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #ff5a36, #ff9a2e);
+      color: #fff;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(90px);
+      background: #062820;
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.7);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 99999;
+      pointer-events: none;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .footer-note {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 12px;
+      color: #8b94ad;
+    }
+    .footer-note a { color: #1ce8d8; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div id="codeRouteMount"></div>
+
+  <div id="notFoundFallback" class="notfound-box">
+    <h1>TTD x TZF TEAM TOOL</h1>
+    <p>Đường dẫn bạn truy cập không tồn tại. Dùng dạng <code style="color:#1ce8d8">/code/MÃ_CODE</code> để kiểm tra Giftcode hoặc quay về trang chủ.</p>
+    <a href="/TrickToolDev-x-ThZeFoy/">🏠 Về Trang Chủ</a>
+  </div>
+
+  <div class="footer-note">
+    TTD x TZF Team • Mẫu 617 Beta • <a href="/TrickToolDev-x-ThZeFoy/">Cổng Hướng Dẫn &amp; Tải Tool</a>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/TrickToolDev-x-ThZeFoy/code-viewer.js"></script>
+  <script>
+    (function () {
+      var path = window.location.pathname || "";
+      var isCodePath = /\/code(\/|$)/i.test(path) || /[?&]code=/i.test(window.location.search || "") || /#\/?code\//i.test(window.location.hash || "");
+      if (isCodePath && window.XW617CodeViewer) {
+        window.XW617CodeViewer.mount(document.getElementById("codeRouteMount"), { standalone: true });
+      } else {
+        document.getElementById("notFoundFallback").style.display = "block";
+      }
+    })();
+  </script>
+</body>
+</html>

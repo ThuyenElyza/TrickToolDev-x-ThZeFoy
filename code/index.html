@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0b0f" />
+  <title>Show &amp; Check Giftcode XWorld • Mẫu 617 Beta — TTD x TZF</title>
+  <link rel="stylesheet" href="../code-viewer.css" />
+  <style>
+    :root {
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      background:
+        radial-gradient(circle at 18% 8%, rgba(255, 90, 54, 0.16), transparent 40%),
+        radial-gradient(circle at 86% 12%, rgba(28, 232, 216, 0.12), transparent 40%),
+        #0a0b0f;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 16px 12px 36px;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(90px);
+      background: #062820;
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.7);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 99999;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .footer-note { text-align: center; margin-top: 18px; font-size: 12px; color: #8b94ad; }
+    .footer-note a { color: #1ce8d8; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div id="codeRouteMount"></div>
+  <div class="footer-note">
+    TTD x TZF Team • Mẫu 617 Beta • <a href="../">🏠 Về Trang Chủ</a>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../code-viewer.js"></script>
+  <script>
+    if (window.XW617CodeViewer) {
+      window.XW617CodeViewer.mount(document.getElementById("codeRouteMount"), { standalone: true });
+    }
+  </script>
+</body>
+</html>

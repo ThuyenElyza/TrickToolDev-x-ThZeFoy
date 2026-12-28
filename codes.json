@@ -1,0 +1,24 @@
+{
+  "updated_at": 1798476000,
+  "base_url": "https://thuyenelyza.github.io/TrickToolDev-x-ThZeFoy",
+  "codes": {
+    "rehireview1234": {
+      "code": "rehireview1234",
+      "currency": "build",
+      "value": 10000,
+      "ad_show_value": 80000,
+      "usd_estimate": 8,
+      "user_cnt": 100,
+      "progress": 17,
+      "expired_days": 31,
+      "expired_ts": 1736507460,
+      "status": 2,
+      "title": "Cung hỉ phát tài",
+      "nickname": "Admin ThZefoy",
+      "owner_uid": 7449231,
+      "admin_uid": 4221597,
+      "only_new_user": true,
+      "country": "vn"
+    }
+  }
+}
