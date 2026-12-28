@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0a0b0f" />
-  <title>Show &amp; Check Giftcode XWorld • Mẫu 617 Beta — TTD x TZF</title>
+  <meta name="theme-color" content="#ff463a" />
+  <title>Giftcode XWorld • Mẫu 617 Beta — TTD x TZF</title>
   <link rel="stylesheet" href="../code-viewer.css" />
   <style>
     :root {
@@ -14,13 +14,10 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: var(--sans);
-      background:
-        radial-gradient(circle at 18% 8%, rgba(255, 90, 54, 0.16), transparent 40%),
-        radial-gradient(circle at 86% 12%, rgba(28, 232, 216, 0.12), transparent 40%),
-        #0a0b0f;
+      background: linear-gradient(180deg, #120d16 0%, #0a0b0f 100%);
       color: #e2e8f0;
       min-height: 100vh;
-      padding: 16px 12px 36px;
+      padding: 14px 12px 28px;
     }
     .toast {
       position: fixed;
@@ -41,15 +38,10 @@
       pointer-events: none;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    .footer-note { text-align: center; margin-top: 18px; font-size: 12px; color: #8b94ad; }
-    .footer-note a { color: #1ce8d8; text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body>
   <div id="codeRouteMount"></div>
-  <div class="footer-note">
-    TTD x TZF Team • Mẫu 617 Beta • <a href="../">🏠 Về Trang Chủ</a>
-  </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="../code-viewer.js"></script>
